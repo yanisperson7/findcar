@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nos voitures - Find'Car</title>
+</head>
+<body>
+<h1>Nos voitures</h1>
+
+<table>
+    <caption>Liste des voitures d'occasion</caption>
+    <thead>
+    <tr>
+        <th scope="col">Marque</th>
+        <th scope="col">Modèle</th>
+        <th scope="col">Prix</th>
+        <th scope="col">Année</th>
+        <th scope="col">Kilométrage</th>
+        <th scope="col">Boîte</th>
+        <th scope="col">Carburant</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="annonce : ${annonces}">
+        <td th:text="${annonce.modele.marque.nom}">BMW</td>
+        <td th:text="${annonce.modele.nom}">SERIE 1</td>
+        <td th:text="${annonce.prix} + ' €'">31480 €</td>
+        <td th:text="${annonce.annee}">2025</td>
+        <td th:text="${annonce.kms} + ' km'">19564 km</td>
+        <td th:text="${annonce.transmission.libelle}">Boîte auto</td>
+        <td th:text="${annonce.energie.libelle}">Diesel</td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
