@@ -3,53 +3,117 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Nos voitures - Find'Car</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <title>Nos voitures - FindCar</title>
 </head>
 <body>
-<h1>Nos voitures</h1>
+<nav th:replace="~{fragments :: menu}"></nav>
 
-<table>
-    <caption>Liste des voitures d'occasion</caption>
-    <thead>
-    <tr>
-        <th scope="col">Marque</th>
-        <th scope="col">Modèle</th>
-        <th scope="col">Prix</th>
-        <th scope="col">Année</th>
-        <th scope="col">Kilométrage</th>
-        <th scope="col">Boîte</th>
-        <th scope="col">Carburant</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr th:each="annonce : ${annonces}">
-        <td th:text="${annonce.modele.marque.nom}">BMW</td>
-        <td th:text="${annonce.modele.nom}">SERIE 1</td>
-        <td th:text="${annonce.prix} + ' €'">31480 €</td>
-        <td th:text="${annonce.annee}">2025</td>
-        <td th:text="${annonce.kms} + ' km'">19564 km</td>
-        <td th:text="${annonce.transmission.libelle}">Boîte auto</td>
-        <td th:text="${annonce.energie.libelle}">Diesel</td>
-    </tr>
-    </tbody>
-</table>
-<form th:action="@{/voitures}" method="get">
-    <label for="marque">Marque</label>
-    <select id="marque" name="marque">
-        <option value="">Toutes</option>
-        <option th:each="m : ${marques}"
-                th:value="${m.nom}"
-                th:text="${m.nom}"
-                th:selected="${m.nom == marque}">BMW</option>
-    </select>
+<main id="contenu">
+    <section class="fond-alt py-5">
+        <div class="container">
+            <nav aria-label="Fil d'Ariane">
+                <ol class="breadcrumb small">
+                    <li class="breadcrumb-item"><a th:href="@{/}">Accueil</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Nos voitures</li>
+                </ol>
+            </nav>
+            <h1>Nos voitures</h1>
+            <p class="lead mb-0" th:text="${annonces.size()} + ' voiture(s) d\'occasion trouvée(s) sur les sites de vente.'">
+                12 voiture(s) d'occasion trouvée(s) sur les sites de vente.
+            </p>
+        </div>
+    </section>
 
-    <label for="modele">Modèle</label>
-    <input type="text" id="modele" name="modele" th:value="${modele}" placeholder="ex : Serie 1">
+    <section class="container py-5">
+        <div class="row g-4">
 
-    <label for="ville">Ville</label>
-    <input type="text" id="ville" name="ville" th:value="${ville}" placeholder="ex : Vannes">
+            <!-- Filtres (à gauche sur ordinateur, au-dessus sur mobile) -->
+            <aside class="col-lg-3">
+                <form class="carte-filtres p-4" th:action="@{/voitures}" method="get">
+                    <h2 class="h3 mb-3">Filtres</h2>
 
-    <button type="submit">Rechercher</button>
-</form>
+                    <div class="mb-3">
+                        <label for="marque" class="form-label">Marque</label>
+                        <select id="marque" name="marque" class="form-select">
+                            <option value="">Toutes</option>
+                            <option th:each="m : ${marques}"
+                                    th:value="${m.nom}"
+                                    th:text="${m.nom}"
+                                    th:selected="${m.nom == marque}">BMW</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="modele" class="form-label">Modèle</label>
+                        <input type="text" id="modele" name="modele" class="form-control"
+                               th:value="${modele}" placeholder="ex : Serie 1">
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="ville" class="form-label">Ville</label>
+                        <input type="text" id="ville" name="ville" class="form-control"
+                               th:value="${ville}" placeholder="ex : Vannes">
+                    </div>
+
+                    <button type="submit" class="btn btn-bleu w-100">Rechercher</button>
+                    <a th:href="@{/voitures}" class="d-block text-center small mt-3">Effacer les filtres</a>
+                </form>
+            </aside>
+
+            <!-- ===== Résultats ===== -->
+            <div class="col-lg-9">
+                <h2 class="visually-hidden">Résultats de la recherche</h2>
+
+                <div th:replace="~{fragments :: messages}"></div>
+
+                <!-- Aucun résultat -->
+                <p th:if="${annonces.isEmpty()}" class="alert alert-info" role="status">
+                    Aucune voiture ne correspond à votre recherche.
+                </p>
+
+                <!-- Grille de cartes : 1 par ligne sur mobile, 2 sur tablette, 3 sur grand écran -->
+                <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+                    <div class="col" th:each="annonce : ${annonces}">
+                        <article class="card h-100">
+                            <img class="card-img-top photo-voiture"
+                                 th:src="${annonce.urlPhoto}"
+                                 th:alt="${annonce.description ?: 'Photo de la voiture'}"
+                                 src="" alt="Photo de la voiture">
+
+                            <div class="card-body">
+                                <p class="small texte-bleu fw-bold mb-1" th:text="${annonce.modele.marque.nom}">BMW</p>
+                                <h3 class="card-title" th:text="${annonce.modele.nom}">SERIE 1</h3>
+
+                                <!-- Caractéristiques -->
+                                <ul class="list-unstyled small d-flex flex-wrap gap-3 mb-0">
+                                    <li th:text="${annonce.annee}">2025</li>
+                                    <li th:text="${#numbers.formatInteger(annonce.kms, 0, 'WHITESPACE')} + ' km'">19 564 km</li>
+                                    <li th:text="${annonce.energie.libelle}">Diesel</li>
+                                    <li th:text="${annonce.transmission.libelle}">Boîte auto</li>
+                                </ul>
+                            </div>
+
+                            <div class="card-footer bg-white border-0 d-flex justify-content-between align-items-center pb-3">
+                                <p class="prix mb-0" th:text="${#numbers.formatInteger(annonce.prix, 0, 'WHITESPACE')} + ' €'">31 480 €</p>
+                                <a class="btn btn-bleu btn-sm" th:href="@{/voitures/{id}(id=${annonce.id})}">
+                                    Voir
+                                    <!-- Texte lu seulement par les lecteurs d'écran, pour savoir de quelle voiture il s'agit -->
+                                    <span class="visually-hidden"
+                                          th:text="'le détail de la ' + ${annonce.modele.marque.nom} + ' ' + ${annonce.modele.nom}">le détail</span>
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+<script th:replace="~{fragments :: scripts}"></script>
 </body>
 </html>
