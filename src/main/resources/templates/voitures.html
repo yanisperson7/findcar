@@ -33,5 +33,23 @@
     </tr>
     </tbody>
 </table>
+<form th:action="@{/voitures}" method="get">
+    <label for="marque">Marque</label>
+    <select id="marque" name="marque">
+        <option value="">Toutes</option>
+        <option th:each="m : ${marques}"
+                th:value="${m.nom}"
+                th:text="${m.nom}"
+                th:selected="${m.nom == marque}">BMW</option>
+    </select>
+
+    <label for="modele">Modèle</label>
+    <input type="text" id="modele" name="modele" th:value="${modele}" placeholder="ex : Serie 1">
+
+    <label for="ville">Ville</label>
+    <input type="text" id="ville" name="ville" th:value="${ville}" placeholder="ex : Vannes">
+
+    <button type="submit">Rechercher</button>
+</form>
 </body>
 </html>
