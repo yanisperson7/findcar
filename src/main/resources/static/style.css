@@ -196,6 +196,11 @@ select:focus-visible {
     outline-offset: 2px;
 }
 
+.fond-bleu {
+    background-color: var(--primary);
+    color: #FFFFFF;
+}
+
 /* =========================================================
    Mobile : titres plus petits pour tenir à l'écran
    ========================================================= */
