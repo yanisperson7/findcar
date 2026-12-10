@@ -201,6 +201,34 @@ select:focus-visible {
     color: #FFFFFF;
 }
 
+/* ----- Frise chronologique (page À propos) ----- */
+.frise {
+    list-style: none;
+    padding-left: 24px;
+    border-left: 2px solid var(--border);
+}
+.frise li {
+    position: relative;
+    margin-bottom: 24px;
+}
+/* Le rond devant chaque date */
+.frise li::before {
+    content: "";
+    position: absolute;
+    left: -32px;
+    top: 6px;
+    width: 14px;
+    height: 14px;
+    border: 3px solid var(--primary);
+    border-radius: 50%;
+    background-color: var(--surface);
+}
+.annee {
+    font-family: 'Oswald', sans-serif;
+    font-size: 20px;
+    color: var(--primary);
+}
+
 /* =========================================================
    Mobile : titres plus petits pour tenir à l'écran
    ========================================================= */

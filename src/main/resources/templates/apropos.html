@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <title>À propos - FindCar</title>
+</head>
+<body>
+<nav th:replace="~{fragments :: menu}"></nav>
+
+<main>
+
+    <!-- En-tête de la page -->
+    <section class="fond-alt py-5">
+        <div class="container">
+            <nav aria-label="Fil d'Ariane">
+                <ol class="breadcrumb small">
+                    <li class="breadcrumb-item"><a th:href="@{/}">Accueil</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">À propos</li>
+                </ol>
+            </nav>
+            <h1>À propos de Find'Car</h1>
+            <p class="lead col-lg-6 mb-0">
+                Une entreprise bretonne qui loue des voitures depuis vingt ans, avec la même idée :
+                un service simple, au juste prix.
+            </p>
+        </div>
+    </section>
+
+    <!-- Notre histoire -->
+    <section class="container py-5">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6">
+                <p class="accent mb-1">Notre histoire</p>
+                <h2 class="mb-3">De 3 voitures à 312</h2>
+                <p>
+                    Tout a commencé à Lorient, en 2006, avec trois citadines et un comptoir sur le port.
+                    Vingt ans plus tard, Find'Car compte 18 agences en Bretagne, et une équipe de 45 personnes.
+                </p>
+
+                <!-- Frise chronologique -->
+                <ol class="frise mt-4">
+                    <li>
+                        <p class="annee mb-0">2006</p>
+                        <h3 class="mb-0">Ouverture à Lorient</h3>
+                        <p class="small mb-0">Trois citadines, un comptoir, et les premiers clients du port.</p>
+                    </li>
+                    <li>
+                        <p class="annee mb-0">2012</p>
+                        <h3 class="mb-0">Cinq agences</h3>
+                        <p class="small mb-0">Vannes, Quimper, Brest et Rennes rejoignent Lorient.</p>
+                    </li>
+                    <li>
+                        <p class="annee mb-0">2019</p>
+                        <h3 class="mb-0">Les premières électriques</h3>
+                        <p class="small mb-0">Vingt voitures électriques, et des bornes dans chaque agence.</p>
+                    </li>
+                    <li>
+                        <p class="annee mb-0">2026</p>
+                        <h3 class="mb-0">18 agences</h3>
+                        <p class="small mb-0">312 voitures, de la citadine à l'utilitaire, partout en Bretagne.</p>
+                    </li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nos valeurs et chiffres clés -->
+    <section class="fond-alt py-5">
+        <div class="container">
+            <div class="text-center mb-4">
+                <p class="accent mb-1">Ce qui nous guide</p>
+                <h2>Nos valeurs</h2>
+            </div>
+
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                <div class="col">
+                    <article class="card h-100 p-4">
+                        <h3>Transparence</h3>
+                        <p class="mb-0">Un prix affiché, un prix payé : l'assurance et le kilométrage sont inclus, sans frais cachés au retour.</p>
+                    </article>
+                </div>
+                <div class="col">
+                    <article class="card h-100 p-4">
+                        <h3>Proximité</h3>
+                        <p class="mb-0">Une agence à moins de trente minutes de chez vous, et une équipe qui connaît les routes de la région.</p>
+                    </article>
+                </div>
+                <div class="col">
+                    <article class="card h-100 p-4">
+                        <h3>Fiabilité</h3>
+                        <p class="mb-0">Des voitures récentes, contrôlées avant chaque départ, et une assistance joignable jour et nuit.</p>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Chiffres clés -->
+            <h2 class="visually-hidden">Find'Car en chiffres</h2>
+            <div class="fond-bleu-fonce text-white rounded mt-5 p-4">
+                <div class="row text-center g-4">
+                    <div class="col-6 col-md-3">
+                        <p class="stat text-white mb-0">312</p>
+                        <p class="small mb-0">voitures</p>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <p class="stat text-white mb-0">9 000+</p>
+                        <p class="small mb-0">clients satisfaits</p>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <p class="stat text-white mb-0">45</p>
+                        <p class="small mb-0">membres de l'équipe</p>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <p class="stat text-white mb-0">18</p>
+                        <p class="small mb-0">agences</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appel à l'action -->
+    <section class="container py-5">
+        <div class="fond-bleu-fonce text-white rounded p-4 p-lg-5 d-lg-flex justify-content-between align-items-center">
+            <div>
+                <h2 class="text-white">Vous êtes propriétaire d'une voiture ?</h2>
+                <p class="mb-lg-0">Plus de 2 000 propriétaires louent déjà la leur avec nous. Pourquoi pas vous ?</p>
+            </div>
+            <a class="btn btn-orange" th:href="@{/contact}">Nous contacter</a>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+<script th:replace="~{fragments :: scripts}"></script>
+</body>
+</html>
