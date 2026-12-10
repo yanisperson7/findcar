@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <title>Accueil - FindCar</title>
+</head>
+<body>
+<nav th:replace="~{fragments :: menu}"></nav>
+
+<main>
+
+    <!-- Bandeau d'accueil -->
+    <section class="fond-alt py-5">
+        <div class="container py-lg-5">
+            <p class="accent mb-1">Voitures d'occasion</p>
+            <h1>La bonne voiture, au bon prix</h1>
+            <p class="lead col-lg-7">
+                Find'Car rassemble pour vous les annonces des sites de vente de voitures d'occasion.
+                Comparez les prix, les kilométrages et trouvez la voiture qu'il vous faut.
+            </p>
+            <a class="btn btn-bleu" th:href="@{/voitures}">Voir les voitures</a>
+        </div>
+    </section>
+
+    <!-- Formulaire de recherche (envoie vers la page Nos voitures) -->
+    <section class="container py-5">
+        <form class="carte-filtres p-4" th:action="@{/voitures}" method="get">
+            <h2 class="h3 mb-3">Rechercher une voiture</h2>
+            <div class="row g-3 align-items-end">
+                <div class="col-md-3">
+                    <label for="marque" class="form-label">Marque</label>
+                    <select id="marque" name="marque" class="form-select">
+                        <option value="">Toutes</option>
+                        <option th:each="m : ${marques}" th:value="${m.nom}" th:text="${m.nom}">BMW</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="modele" class="form-label">Modèle</label>
+                    <input type="text" id="modele" name="modele" class="form-control" placeholder="ex : Serie 1">
+                </div>
+                <div class="col-md-3">
+                    <label for="ville" class="form-label">Ville</label>
+                    <input type="text" id="ville" name="ville" class="form-control" placeholder="ex : Vannes">
+                </div>
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-bleu w-100">Rechercher</button>
+                </div>
+            </div>
+        </form>
+    </section>
+
+    <!-- Les 3 dernières voitures ajoutées -->
+    <section class="container pb-5">
+        <p class="accent mb-1">Nouveautés</p>
+        <h2 class="mb-4">Dernières voitures ajoutées</h2>
+
+        <p th:if="${dernieres.isEmpty()}" class="alert alert-info" role="status">
+            Aucune voiture pour le moment.
+        </p>
+
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            <div class="col" th:each="annonce : ${dernieres}">
+                <article class="card h-100">
+                    <img class="card-img-top photo-voiture"
+                         th:src="${annonce.urlPhoto}"
+                         th:alt="${annonce.description}"
+                         src="" alt="Photo de la voiture">
+
+                    <div class="card-body">
+                        <p class="small texte-bleu fw-bold mb-1" th:text="${annonce.modele.marque.nom}">BMW</p>
+                        <h3 class="card-title" th:text="${annonce.modele.nom}">SERIE 1</h3>
+                        <ul class="list-unstyled small d-flex flex-wrap gap-3 mb-0">
+                            <li th:text="${annonce.annee}">2025</li>
+                            <li th:text="${#numbers.formatInteger(annonce.kms, 0, 'WHITESPACE')} + ' km'">19 564 km</li>
+                            <li th:text="${annonce.energie.libelle}">Diesel</li>
+                            <li th:text="${annonce.transmission.libelle}">Boîte auto</li>
+                        </ul>
+                    </div>
+
+                    <div class="card-footer bg-white border-0 d-flex justify-content-between align-items-center pb-3">
+                        <p class="prix mb-0" th:text="${#numbers.formatInteger(annonce.prix, 0, 'WHITESPACE')} + ' €'">31 480 €</p>
+                        <a class="btn btn-bleu btn-sm" th:href="@{/voitures/{id}(id=${annonce.id})}">
+                            Voir
+                            <span class="visually-hidden"
+                                  th:text="'le détail de la ' + ${annonce.modele.marque.nom} + ' ' + ${annonce.modele.nom}">le détail</span>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <div class="text-center mt-4">
+            <a class="btn btn-orange" th:href="@{/voitures}">Voir toutes les voitures</a>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+<script th:replace="~{fragments :: scripts}"></script>
+</body>
+</html>
