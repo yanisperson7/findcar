@@ -10,14 +10,14 @@ import jakarta.persistence.Table;
  * Un type d'énergie.
  */
 @Entity
-@Table(name = "energie")          // ← nom de la table
-public class Energie {            // ← nom de la classe
+@Table(name = "energie")
+public class Energie {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    private String libelle;       // ← "libelle" au lieu de "nom"
+    private String libelle;
 
     public Integer getId() {
         return id;

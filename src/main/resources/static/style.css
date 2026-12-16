@@ -12,7 +12,7 @@
     --border: #D9DEE7;         /* bordures */
 }
 
-/* ===== Texte ===== */
+/* Texte */
 body {
     font-family: 'Outfit', sans-serif;
     font-size: 16px;
@@ -34,13 +34,33 @@ h1, h2, h3, .h3, .stat, .prix, .nav-link, .form-label {
     color: var(--primary-dark);
 }
 
-h1 { font-size: 56px; }
-h2 { font-size: 40px; }
-h3, .h3, .annee { font-size: 20px; }
-.prix { font-size: 22px; }
-.stat { font-size: 32px; }
-.lead { font-size: 20px; }
-small, .small, .form-label { font-size: 14px; }
+h1 {
+    font-size: 56px;
+}
+
+h2 {
+    font-size: 40px;
+}
+
+h3, .h3, .annee {
+    font-size: 20px;
+}
+
+.prix {
+    font-size: 22px;
+}
+
+.stat {
+    font-size: 32px;
+}
+
+.lead {
+    font-size: 20px;
+}
+
+small, .small, .form-label {
+    font-size: 14px;
+}
 
 /* Accroche manuscrite au-dessus d'un titre */
 .accent {
@@ -50,18 +70,39 @@ small, .small, .form-label { font-size: 14px; }
     color: var(--primary);
 }
 
-/* ===== Couleurs ===== */
-a, .texte-bleu, .annee, .navbar-brand, .nav-link:hover { color: var(--primary); }
-a:hover { color: var(--primary-hover); }
-.accent-orange, .etoiles { color: var(--accent); }
-.fond-alt { background-color: var(--surface-alt); }
-.fond-bleu-fonce { background-color: var(--primary-dark); }
+/* Couleurs */
+a, .texte-bleu, .annee, .navbar-brand, .nav-link:hover {
+    color: var(--primary);
+}
 
-footer a { color: #FFFFFF; }
-footer a:hover { color: var(--accent); }
+a:hover {
+    color: var(--primary-hover);
+}
 
-/* ===== Menu ===== */
-.navbar-brand { font-size: 24px; }
+.accent-orange, .etoiles {
+    color: var(--accent);
+}
+
+.fond-alt {
+    background-color: var(--surface-alt);
+}
+
+.fond-bleu-fonce {
+    background-color: var(--primary-dark);
+}
+
+footer a {
+    color: #FFFFFF;
+}
+
+footer a:hover {
+    color: var(--accent);
+}
+
+/* Menu */
+.navbar-brand {
+    font-size: 24px;
+}
 
 .nav-link {
     font-size: 15px;
@@ -69,48 +110,77 @@ footer a:hover { color: var(--accent); }
     letter-spacing: 0.06em;
 }
 
-/* ===== Boutons ===== */
+/* Boutons */
 .btn {
     text-transform: uppercase;
     letter-spacing: 0.04em;
     border-radius: 4px;
 }
 
-.btn-bleu, .btn-bleu:hover, .btn-bleu:focus { color: #FFFFFF; }
-.btn-bleu { background-color: var(--primary); }
-.btn-bleu:hover, .btn-bleu:focus { background-color: var(--primary-hover); }
+.btn-bleu, .btn-bleu:hover, .btn-bleu:focus {
+    color: #FFFFFF;
+}
 
-.btn-orange, .btn-orange:hover, .btn-orange:focus { color: var(--primary-dark); }
-.btn-orange { background-color: var(--accent); }
-.btn-orange:hover, .btn-orange:focus { background-color: var(--accent-hover); }
+.btn-bleu {
+    background-color: var(--primary);
+}
+
+.btn-bleu:hover, .btn-bleu:focus {
+    background-color: var(--primary-hover);
+}
+
+.btn-orange, .btn-orange:hover, .btn-orange:focus {
+    color: var(--primary-dark);
+}
+
+.btn-orange {
+    background-color: var(--accent);
+}
+
+.btn-orange:hover, .btn-orange:focus {
+    background-color: var(--accent-hover);
+}
 
 .btn-contour {
     border: 2px solid var(--primary);
     color: var(--primary);
 }
+
 .btn-contour:hover {
     background-color: var(--primary);
     color: #FFFFFF;
 }
 
-/* ===== Formulaires, cartes, photos ===== */
+/* Formulaires, cartes, photos */
 .form-control, .form-select {
     border-radius: 4px;
     border-color: var(--border);
 }
 
-.form-label { font-weight: 700; }
+.form-label {
+    font-weight: 700;
+}
 
 .card, .carte-filtres {
     border: 1px solid var(--border);
     border-radius: 6px;
 }
 
-.photo-voiture, .photo-equipe { object-fit: cover; }
-.photo-voiture { height: 200px; }
-.photo-equipe { height: 240px; }
+.photo-voiture, .photo-equipe {
+    object-fit: cover;
+}
 
-.container { max-width: 1200px; }
+.photo-voiture {
+    height: 200px;
+}
+
+.photo-equipe {
+    height: 240px;
+}
+
+.container {
+    max-width: 1200px;
+}
 
 /* Contour visible autour de l'élément sélectionné au clavier (touche Tab) */
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
@@ -118,7 +188,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     outline-offset: 2px;
 }
 
-/* ===== Accueil ===== */
+/* Accueil */
 
 /* Numéros des étapes « Comment ça marche ? » */
 .etape-num {
@@ -138,7 +208,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     padding-left: 0;
     margin-bottom: 24px;
 }
-.liste-avantages li { margin-bottom: 8px; }
+
+.liste-avantages li {
+    margin-bottom: 8px;
+}
+
 .liste-avantages li::before {
     content: "✓";
     color: var(--accent);
@@ -146,9 +220,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     margin-right: 8px;
 }
 
-.etoiles { letter-spacing: 2px; }
+.etoiles {
+    letter-spacing: 2px;
+}
 
-/* ===== À propos : frise chronologique ===== */
+/* À propos : frise chronologique */
 .frise {
     list-style: none;
     padding-left: 24px;
@@ -158,6 +234,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     position: relative;
     margin-bottom: 24px;
 }
+
 /* Le rond devant chaque date */
 .frise li::before {
     content: "";
@@ -171,7 +248,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     background-color: #FFFFFF;
 }
 
-/* ===== Mobile : titres plus petits ===== */
+/* Mobile : titres plus petits */
 @media (max-width: 768px) {
     h1 { font-size: 40px; }
     h2 { font-size: 32px; }

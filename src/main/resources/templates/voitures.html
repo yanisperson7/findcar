@@ -60,14 +60,13 @@
                 </form>
             </aside>
 
-            <!-- Résultats
-                 parPage : 9 voitures par page
+            <!-- Résultats : parPage : 9 voitures par page
                  pageActuelle : le numéro dans l'adresse (?page=2), ou 1 s'il n'y en a pas
                  nbPages : nombre de pages, arrondi au-dessus (20 voitures -> 3 pages) -->
             <div class="col-lg-9"
                  th:with="parPage=9,
-                          pageActuelle=${param.page != null ? param.page[0] : '1'},
-                          nbPages=${(annonces.size() + 8) / 9}">
+                         pageActuelle=${param.page != null ? param.page[0] : '1'},
+                         nbPages=${(annonces.size() + 8) / 9}">
                 <h2 class="visually-hidden">Résultats de la recherche</h2>
 
                 <div th:replace="~{fragments :: messages}"></div>

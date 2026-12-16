@@ -94,9 +94,7 @@
         <div class="row">
             <div class="col-md-4 mb-4" th:each="annonce : ${dernieres}">
                 <article class="card">
-                    <img class="card-img-top photo-voiture"
-                         th:src="${annonce.urlPhoto}"
-                         th:alt="${annonce.description}"
+                    <img class="card-img-top photo-voiture" th:src="${annonce.urlPhoto}" th:alt="${annonce.description}"
                          src="" alt="Photo de la voiture">
 
                     <div class="card-body">
