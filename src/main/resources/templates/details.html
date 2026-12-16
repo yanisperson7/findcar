@@ -12,7 +12,7 @@
 
 <main id="contenu">
 
-    <!-- ===== En-tête de la page ===== -->
+    <!-- En-tête de la page -->
     <section class="fond-alt py-5">
         <div class="container">
             <nav aria-label="Fil d'Ariane">
@@ -23,52 +23,50 @@
                         th:text="${annonce.modele.marque.nom} + ' ' + ${annonce.modele.nom}">BMW SERIE 1</li>
                 </ol>
             </nav>
-            <p class="accent mb-1">Détails de la voiture</p>
+            <p class="accent">Détails de la voiture</p>
             <h1 th:text="${annonce.modele.marque.nom} + ' ' + ${annonce.modele.nom}">BMW SERIE 1</h1>
         </div>
     </section>
 
     <section class="container py-5">
-        <div class="row g-5">
+        <div class="row">
 
-            <!-- ===== Photo ===== -->
-            <div class="col-lg-7">
-                <img class="img-fluid photo w-100"
-                     th:src="${annonce.urlPhoto}"
-                     th:alt="${annonce.description ?: 'Photo de la voiture'}"
+            <!-- Photo -->
+            <div class="col-lg-7 mb-4">
+                <img class="img-fluid rounded w-100" th:src="${annonce.urlPhoto}" th:alt="${annonce.description ?: 'Photo de la voiture'}"
                      src="" alt="Photo de la voiture">
             </div>
 
-            <!-- ===== Prix et caractéristiques ===== -->
+            <!-- Prix et caractéristiques -->
             <div class="col-lg-5">
                 <div class="card p-4">
                     <p class="small mb-0">Prix</p>
-                    <p class="stat mb-4" th:text="${#numbers.formatInteger(annonce.prix, 0, 'WHITESPACE')} + ' €'">31 480 €</p>
+                    <p class="stat" th:text="${#numbers.formatInteger(annonce.prix, 0, 'WHITESPACE')} + ' €'">31 480 €</p>
 
                     <h2 class="h3">Caractéristiques</h2>
                     <!-- Liste de descriptions : un terme (dt) et sa valeur (dd) -->
-                    <dl class="row mb-4">
+                    <dl class="row">
                         <dt class="col-6 fw-normal">Année</dt>
-                        <dd class="col-6 fw-bold text-end" th:text="${annonce.annee}">2025</dd>
+                        <dd class="col-6 fw-bold" th:text="${annonce.annee}">2025</dd>
 
                         <dt class="col-6 fw-normal">Kilométrage</dt>
-                        <dd class="col-6 fw-bold text-end" th:text="${#numbers.formatInteger(annonce.kms, 0, 'WHITESPACE')} + ' km'">19 564 km</dd>
+                        <dd class="col-6 fw-bold" th:text="${#numbers.formatInteger(annonce.kms, 0, 'WHITESPACE')} + ' km'">19 564 km</dd>
 
                         <dt class="col-6 fw-normal">Carburant</dt>
-                        <dd class="col-6 fw-bold text-end" th:text="${annonce.energie.libelle}">Diesel</dd>
+                        <dd class="col-6 fw-bold" th:text="${annonce.energie.libelle}">Diesel</dd>
 
                         <dt class="col-6 fw-normal">Boîte de vitesses</dt>
-                        <dd class="col-6 fw-bold text-end" th:text="${annonce.transmission.libelle}">Boîte auto</dd>
+                        <dd class="col-6 fw-bold" th:text="${annonce.transmission.libelle}">Boîte auto</dd>
 
                         <dt class="col-6 fw-normal">Lieu</dt>
-                        <dd class="col-6 fw-bold text-end" th:text="${annonce.lieu}">Non précisé</dd>
+                        <dd class="col-6 fw-bold" th:text="${annonce.lieu}">Non précisé</dd>
 
                         <dt class="col-6 fw-normal">Site d'origine</dt>
-                        <dd class="col-6 fw-bold text-end" th:text="${annonce.site.nom}">DISTINXION</dd>
+                        <dd class="col-6 fw-bold" th:text="${annonce.site.nom}">DISTINXION</dd>
                     </dl>
 
                     <!-- Lien externe : s'ouvre dans un nouvel onglet, on le signale -->
-                    <a class="btn btn-orange w-100" th:href="${annonce.urlAnnonce}" target="_blank" rel="noopener">
+                    <a class="btn btn-orange" th:href="${annonce.urlAnnonce}" target="_blank" rel="noopener">
                         Voir l'annonce sur le site d'origine
                         <span class="visually-hidden">(s'ouvre dans un nouvel onglet)</span>
                     </a>
@@ -76,13 +74,11 @@
             </div>
         </div>
 
-        <!-- ===== Description ===== -->
-        <div class="mt-5">
-            <h2>Description</h2>
-            <p th:text="${annonce.description}">Description de la voiture.</p>
-        </div>
+        <!-- Description -->
+        <h2 class="mt-5">Description</h2>
+        <p th:text="${annonce.description}">Description de la voiture.</p>
 
-        <a th:href="@{/voitures}" class="d-inline-block mt-3">Retour à la liste des voitures</a>
+        <p class="mt-4"><a th:href="@{/voitures}">Retour à la liste des voitures</a></p>
     </section>
 </main>
 

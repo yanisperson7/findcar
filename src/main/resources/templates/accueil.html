@@ -12,76 +12,103 @@
 
 <main>
 
-    <!-- Bandeau d'accueil -->
+    <!-- Bandeau -->
     <section class="fond-alt py-5">
-        <div class="container py-lg-5">
-            <p class="accent mb-1">Voitures d'occasion</p>
-            <h1>La bonne voiture, au bon prix</h1>
-            <p class="lead col-lg-7">
-                Find'Car rassemble pour vous les annonces des sites de vente de voitures d'occasion.
-                Comparez les prix, les kilométrages et trouvez la voiture qu'il vous faut.
-            </p>
-            <a class="btn btn-bleu" th:href="@{/voitures}">Voir les voitures</a>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <p class="accent">Location de voitures en Bretagne</p>
+                    <h1>La bonne voiture, pour chaque trajet</h1>
+                    <p class="lead">Citadine pour la semaine, familiale pour les vacances, utilitaire pour le déménagement : réservez en deux minutes, partez de l'une de nos 18 agences.</p>
+                    <a class="btn btn-bleu" th:href="@{/voitures}">Voir les voitures</a>
+                    <a class="btn btn-contour" th:href="@{/contact}">Nos agences</a>
+                </div>
+                <div class="col-lg-6">
+                    <img class="img-fluid rounded mt-4" th:src="@{/assets/images/famillecoffre.webp}" src="" alt="Une famille assise dans le coffre d'une voiture">
+                </div>
+            </div>
         </div>
     </section>
 
-    <!-- Formulaire de recherche (envoie vers la page Nos voitures) -->
+    <!-- Recherche (envoie vers la page Nos voitures) -->
     <section class="container py-5">
-        <form class="carte-filtres p-4" th:action="@{/voitures}" method="get">
-            <h2 class="h3 mb-3">Rechercher une voiture</h2>
-            <div class="row g-3 align-items-end">
-                <div class="col-md-3">
+        <h2 class="mb-4">Rechercher une voiture</h2>
+        <form class="carte-filtres p-4" th:action="@{/voitures}" method="get" aria-label="Rechercher une voiture">
+            <div class="row align-items-end">
+                <div class="col-md-3 mb-3">
                     <label for="marque" class="form-label">Marque</label>
                     <select id="marque" name="marque" class="form-select">
                         <option value="">Toutes</option>
                         <option th:each="m : ${marques}" th:value="${m.nom}" th:text="${m.nom}">BMW</option>
                     </select>
                 </div>
-                <div class="col-md-3">
+                <div class="col-md-3 mb-3">
                     <label for="modele" class="form-label">Modèle</label>
-                    <input type="text" id="modele" name="modele" class="form-control" placeholder="ex : Serie 1">
+                    <input type="text" id="modele" name="modele" class="form-control" placeholder="Ex : Serie 1">
                 </div>
-                <div class="col-md-3">
+                <div class="col-md-3 mb-3">
                     <label for="ville" class="form-label">Ville</label>
-                    <input type="text" id="ville" name="ville" class="form-control" placeholder="ex : Vannes">
+                    <input type="text" id="ville" name="ville" class="form-control" placeholder="Vannes">
                 </div>
-                <div class="col-md-3">
+                <div class="col-md-3 mb-3">
                     <button type="submit" class="btn btn-bleu w-100">Rechercher</button>
                 </div>
             </div>
         </form>
     </section>
 
+    <!-- Comment ça marche ? -->
+    <section class="fond-bleu-fonce py-5">
+        <div class="container">
+            <p class="accent accent-orange">Simple et rapide</p>
+            <h2 class="text-white mb-4">Comment ça marche ?</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <p class="etape-num">1</p>
+                    <h3 class="text-white">Choisissez votre voiture</h3>
+                    <p>Filtrez par agence, par dates et par type de véhicule, et comparez les prix.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <p class="etape-num">2</p>
+                    <h3 class="text-white">Réservez en ligne</h3>
+                    <p>Payez en toute sécurité, et recevez votre confirmation par email en quelques secondes.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <p class="etape-num">3</p>
+                    <h3 class="text-white">Récupérez vos clés</h3>
+                    <p>Présentez-vous à l'agence avec votre permis : votre voiture vous attend, le plein fait.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Les 3 dernières voitures ajoutées -->
-    <section class="container pb-5">
-        <p class="accent mb-1">Nouveautés</p>
+    <section class="container py-5">
+        <p class="accent">Nos voitures</p>
         <h2 class="mb-4">Dernières voitures ajoutées</h2>
 
         <p th:if="${dernieres.isEmpty()}" class="alert alert-info" role="status">
             Aucune voiture pour le moment.
         </p>
 
-        <div class="row row-cols-1 row-cols-md-3 g-4">
-            <div class="col" th:each="annonce : ${dernieres}">
-                <article class="card h-100">
+        <div class="row">
+            <div class="col-md-4 mb-4" th:each="annonce : ${dernieres}">
+                <article class="card">
                     <img class="card-img-top photo-voiture"
                          th:src="${annonce.urlPhoto}"
                          th:alt="${annonce.description}"
                          src="" alt="Photo de la voiture">
 
                     <div class="card-body">
-                        <p class="small texte-bleu fw-bold mb-1" th:text="${annonce.modele.marque.nom}">BMW</p>
-                        <h3 class="card-title" th:text="${annonce.modele.nom}">SERIE 1</h3>
-                        <ul class="list-unstyled small d-flex flex-wrap gap-3 mb-0">
-                            <li th:text="${annonce.annee}">2025</li>
-                            <li th:text="${#numbers.formatInteger(annonce.kms, 0, 'WHITESPACE')} + ' km'">19 564 km</li>
-                            <li th:text="${annonce.energie.libelle}">Diesel</li>
-                            <li th:text="${annonce.transmission.libelle}">Boîte auto</li>
-                        </ul>
-                    </div>
-
-                    <div class="card-footer bg-white border-0 d-flex justify-content-between align-items-center pb-3">
-                        <p class="prix mb-0" th:text="${#numbers.formatInteger(annonce.prix, 0, 'WHITESPACE')} + ' €'">31 480 €</p>
+                        <p class="texte-bleu fw-bold mb-1" th:text="${annonce.modele.marque.nom}">BMW</p>
+                        <h3 th:text="${annonce.modele.nom}">SERIE 1</h3>
+                        <p class="small">
+                            <span th:text="${annonce.annee}">2025</span> ·
+                            <span th:text="${#numbers.formatInteger(annonce.kms, 0, 'WHITESPACE')} + ' km'">19 564 km</span> ·
+                            <span th:text="${annonce.energie.libelle}">Diesel</span> ·
+                            <span th:text="${annonce.transmission.libelle}">Boîte auto</span>
+                        </p>
+                        <p class="prix" th:text="${#numbers.formatInteger(annonce.prix, 0, 'WHITESPACE')} + ' €'">31 480 €</p>
                         <a class="btn btn-bleu btn-sm" th:href="@{/voitures/{id}(id=${annonce.id})}">
                             Voir
                             <span class="visually-hidden"
@@ -92,8 +119,82 @@
             </div>
         </div>
 
-        <div class="text-center mt-4">
+        <div class="text-center">
             <a class="btn btn-orange" th:href="@{/voitures}">Voir toutes les voitures</a>
+        </div>
+    </section>
+
+    <!-- Louer simplement, au juste prix -->
+    <section class="container py-5">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4">
+                <img class="img-fluid rounded" th:src="@{assets/images/voiturecolline.webp}" src="" alt="Voiture qui roule face à des collines">
+            </div>
+            <div class="col-lg-6">
+                <p class="accent">Pourquoi Find'Car ?</p>
+                <h2 class="mb-4">Louer simplement, au juste prix</h2>
+                <ul class="liste-avantages">
+                    <li>Des voitures de moins de trois ans, contrôlées avant chaque départ</li>
+                    <li>Kilométrage illimité et assistance 24 h/24 incluse</li>
+                    <li>Annulation gratuite jusqu'à 48 heures avant le départ</li>
+                </ul>
+                <div class="row border-top pt-4">
+                    <div class="col-4">
+                        <p class="stat mb-0">312</p>
+                        <p class="small">voitures</p>
+                    </div>
+                    <div class="col-4">
+                        <p class="stat mb-0">18</p>
+                        <p class="small">agences</p>
+                    </div>
+                    <div class="col-4">
+                        <p class="stat mb-0">9 000+</p>
+                        <p class="small">clients satisfaits</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ce que disent nos clients -->
+    <section class="fond-alt py-5">
+        <div class="container">
+            <div class="text-center mb-4">
+                <p class="accent">Ils nous font confiance</p>
+                <h2>Ce que disent nos clients</h2>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <figure class="card p-4">
+                        <p class="etoiles" aria-label="5 étoiles sur 5">★★★★★</p>
+                        <blockquote>« Voiture impeccable, récupérée en dix minutes à l'agence de Vannes. Je recommande sans hésiter. »</blockquote>
+                        <figcaption>
+                            <p class="fw-bold mb-0">Camille R.</p>
+                            <p class="small mb-0">Location d'une citadine</p>
+                        </figcaption>
+                    </figure>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <figure class="card p-4">
+                        <p class="etoiles" aria-label="5 étoiles sur 5">★★★★★</p>
+                        <blockquote>« Le RAV4 était parfait pour nos vacances en famille, et l'équipe de Lorient très arrangeante sur les horaires. »</blockquote>
+                        <figcaption>
+                            <p class="fw-bold mb-0">Julien P.</p>
+                            <p class="small mb-0">Location d'un SUV</p>
+                        </figcaption>
+                    </figure>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <figure class="card p-4">
+                        <p class="etoiles" aria-label="4 étoiles sur 5">★★★★☆</p>
+                        <blockquote>« Premier essai d'une électrique : les conseils au départ m'ont rassurée, et la recharge s'est faite sans souci. »</blockquote>
+                        <figcaption>
+                            <p class="fw-bold mb-0">Nadia B.</p>
+                            <p class="small mb-0">Location d'une électrique</p>
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
         </div>
     </section>
 </main>

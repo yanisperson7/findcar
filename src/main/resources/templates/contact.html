@@ -22,7 +22,7 @@
                 </ol>
             </nav>
             <h1>Restons en contact</h1>
-            <p class="lead mb-0">Une question sur une voiture ou sur Find'Car ? Notre équipe vous répond sous 24 heures.</p>
+            <p class="lead col-lg-5">Une question sur une réservation, ou sur autre chose ? Notre équipe vous répond sous 24 heures.</p>
         </div>
     </section>
 
@@ -31,87 +31,87 @@
         <!-- Message de confirmation après l'envoi du formulaire -->
         <div th:replace="~{fragments :: messages}"></div>
 
-        <div class="row g-0 card overflow-hidden flex-row">
+        <div class="row g-0 border rounded">
 
             <!-- Coordonnées -->
-            <div class="col-lg-4 fond-bleu-fonce text-white p-4 p-lg-5">
+            <div class="col-lg-4 fond-bleu-fonce text-white p-4">
                 <h2 class="h3 text-white mb-4">Nos coordonnées</h2>
 
-                <address class="small">
-                    <p class="fw-bold mb-0">Siège de Find'Car</p>
-                    <p>12 quai des Indes<br>56100 Lorient</p>
+                <address>
+                    <p class="fw-bold mb-0">Siège de Lorient</p>
+                    <p class="small">12 quai des Indes, 56100 Lorient</p>
 
-                    <p class="fw-bold mb-0">Téléphone</p>
-                    <p><a class="text-white" href="tel:+33297123456">02 97 12 34 56</a></p>
+                    <p class="fw-bold mb-0"><a class="text-white" href="tel:+33297123456">02 97 12 34 56</a></p>
+                    <p class="small">Appel gratuit</p>
 
-                    <p class="fw-bold mb-0">Email</p>
-                    <p><a class="text-white" href="mailto:contact@findcar.bzh">contact@findcar.bzh</a></p>
+                    <p class="fw-bold mb-0"><a class="text-white" href="mailto:contact@findcar.bzh">contact@findcar.bzh</a></p>
+                    <p class="small">Réponse sous 24 heures</p>
                 </address>
 
-                <p class="fw-bold small mb-0">Horaires</p>
-                <p class="small mb-0">Du lundi au vendredi : 9h - 19h<br>Samedi : 9h - 17h</p>
+                <p class="fw-bold border-top pt-4 mb-1">Horaires</p>
+                <p class="small mb-0">
+                    Lundi au vendredi : 8 h – 19 h<br>
+                    Samedi : 9 h – 17 h<br>
+                    Dimanche : Fermé
+                </p>
             </div>
 
             <!-- Formulaire -->
-            <div class="col-lg-8 p-4 p-lg-5 bg-white">
-                <h2 class="h3 mb-1">Écrivez-nous</h2>
-                <p class="small mb-4">Les champs marqués d'un astérisque (*) sont obligatoires.</p>
+            <div class="col-lg-8 bg-white p-4">
+                <h2 class="h3">Écrivez-nous</h2>
 
                 <form th:action="@{/contact}" method="post">
-                    <div class="row g-3">
 
-                        <div class="col-md-6">
-                            <label for="prenom" class="form-label">Prénom *</label>
+                    <fieldset class="mb-3">
+                        <legend class="small">Choisissez le sujet de votre message.</legend>
+                        <div class="form-check form-check-inline">
+                            <input type="radio" id="sujet-reservation" name="sujet" value="reservation" class="form-check-input" checked>
+                            <label for="sujet-reservation" class="form-check-label">Réservation</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input type="radio" id="sujet-autre" name="sujet" value="autre" class="form-check-input">
+                            <label for="sujet-autre" class="form-check-label">Autre</label>
+                        </div>
+                    </fieldset>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="prenom" class="form-label">Prénom</label>
                             <input type="text" id="prenom" name="prenom" class="form-control"
                                    autocomplete="given-name" required>
                         </div>
 
-                        <div class="col-md-6">
-                            <label for="nom" class="form-label">Nom *</label>
+                        <div class="col-md-6 mb-3">
+                            <label for="nom" class="form-label">Nom</label>
                             <input type="text" id="nom" name="nom" class="form-control"
                                    autocomplete="family-name" required>
                         </div>
 
-                        <div class="col-md-6">
-                            <label for="email" class="form-label">Email *</label>
+                        <div class="col-md-6 mb-3">
+                            <label for="email" class="form-label">Email</label>
                             <input type="email" id="email" name="email" class="form-control"
                                    autocomplete="email" placeholder="vous@exemple.fr" required>
                         </div>
 
-                        <div class="col-md-6">
-                            <label for="telephone" class="form-label">Téléphone</label>
-                            <input type="tel" id="telephone" name="telephone" class="form-control"
+                        <div class="col-md-6 mb-3">
+                            <label for="mobile" class="form-label">Mobile</label>
+                            <input type="tel" id="mobile" name="telephone" class="form-control"
                                    autocomplete="tel" placeholder="06 00 00 00 00">
                         </div>
-
-                        <div class="col-12">
-                            <label for="sujet" class="form-label">Sujet *</label>
-                            <select id="sujet" name="sujet" class="form-select" required>
-                                <option value="">Choisissez un sujet</option>
-                                <option value="voiture">Une question sur une voiture</option>
-                                <option value="site">Une question sur le site</option>
-                                <option value="autre">Autre</option>
-                            </select>
-                        </div>
-
-                        <div class="col-12">
-                            <label for="contenu" class="form-label">Message *</label>
-                            <textarea id="contenu" name="contenu" class="form-control" rows="5" required></textarea>
-                        </div>
-
-                        <div class="col-12">
-                            <div class="form-check">
-                                <input type="checkbox" id="accord" name="accord" class="form-check-input" required>
-                                <label for="accord" class="form-check-label small">
-                                    J'accepte que mes données servent à me répondre. *
-                                </label>
-                            </div>
-                        </div>
-
-                        <div class="col-12">
-                            <button type="submit" class="btn btn-bleu">Envoyer le message</button>
-                        </div>
                     </div>
+
+                    <div class="mb-3">
+                        <label for="contenu" class="form-label">Message</label>
+                        <textarea id="contenu" name="contenu" class="form-control" rows="4"
+                                  placeholder="Votre message" required></textarea>
+                    </div>
+
+                    <div class="form-check mb-3">
+                        <input type="checkbox" id="accord" name="accord" class="form-check-input" required>
+                        <label for="accord" class="form-check-label small">J'accepte que mes données servent à me recontacter.</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-bleu">Envoyer le message</button>
                 </form>
             </div>
         </div>

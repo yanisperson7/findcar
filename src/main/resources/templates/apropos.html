@@ -22,74 +22,69 @@
                 </ol>
             </nav>
             <h1>À propos de Find'Car</h1>
-            <p class="lead col-lg-6 mb-0">
-                Une entreprise bretonne qui loue des voitures depuis vingt ans, avec la même idée :
-                un service simple, au juste prix.
-            </p>
+            <p class="lead col-lg-6">Une entreprise bretonne qui loue des voitures depuis vingt ans, avec la même idée : un service simple, au juste prix.</p>
         </div>
     </section>
 
     <!-- Notre histoire -->
     <section class="container py-5">
-        <div class="row g-5 align-items-center">
-            <div class="col-lg-6">
-                <p class="accent mb-1">Notre histoire</p>
-                <h2 class="mb-3">De 3 voitures à 312</h2>
-                <p>
-                    Tout a commencé à Lorient, en 2006, avec trois citadines et un comptoir sur le port.
-                    Vingt ans plus tard, Find'Car compte 18 agences en Bretagne, et une équipe de 45 personnes.
-                </p>
-
-                <!-- Frise chronologique -->
-                <ol class="frise mt-4">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4">
+                <p class="accent">Notre histoire</p>
+                <h2>De 3 voitures à 312</h2>
+                <p>Tout a commencé à Lorient, en 2006, avec trois citadines et un comptoir sur le port. Vingt ans plus tard, Find'Car compte 18 agences en Bretagne, et une équipe de 45 personnes.</p>
+                <ol class="frise">
                     <li>
                         <p class="annee mb-0">2006</p>
                         <h3 class="mb-0">Ouverture à Lorient</h3>
-                        <p class="small mb-0">Trois citadines, un comptoir, et les premiers clients du port.</p>
+                        <p class="small">Trois citadines, un comptoir, et les premiers clients du port.</p>
                     </li>
                     <li>
                         <p class="annee mb-0">2012</p>
                         <h3 class="mb-0">Cinq agences</h3>
-                        <p class="small mb-0">Vannes, Quimper, Brest et Rennes rejoignent Lorient.</p>
+                        <p class="small">Vannes, Quimper, Brest et Rennes rejoignent Lorient.</p>
                     </li>
                     <li>
                         <p class="annee mb-0">2019</p>
                         <h3 class="mb-0">Les premières électriques</h3>
-                        <p class="small mb-0">Vingt voitures électriques, et des bornes dans chaque agence.</p>
+                        <p class="small">Vingt voitures électriques, et des bornes dans chaque agence.</p>
                     </li>
                     <li>
                         <p class="annee mb-0">2026</p>
                         <h3 class="mb-0">18 agences</h3>
-                        <p class="small mb-0">312 voitures, de la citadine à l'utilitaire, partout en Bretagne.</p>
+                        <p class="small">312 voitures, de la citadine à l'utilitaire, partout en Bretagne.</p>
                     </li>
                 </ol>
+            </div>
+            <div class="col-lg-6">
+                <img class="img-fluid rounded" th:src="@{/assets/images/voituremontagne.jpg}" src=""
+                     alt="voiture qui roulee face à des collines">
             </div>
         </div>
     </section>
 
-    <!-- Nos valeurs et chiffres clés -->
+    <!-- Nos valeurs -->
     <section class="fond-alt py-5">
         <div class="container">
             <div class="text-center mb-4">
-                <p class="accent mb-1">Ce qui nous guide</p>
+                <p class="accent">Ce qui nous guide</p>
                 <h2>Nos valeurs</h2>
             </div>
-
-            <div class="row row-cols-1 row-cols-md-3 g-4">
-                <div class="col">
-                    <article class="card h-100 p-4">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <article class="card p-4">
                         <h3>Transparence</h3>
                         <p class="mb-0">Un prix affiché, un prix payé : l'assurance et le kilométrage sont inclus, sans frais cachés au retour.</p>
                     </article>
                 </div>
-                <div class="col">
-                    <article class="card h-100 p-4">
+                <div class="col-md-4 mb-4">
+                    <article class="card p-4">
                         <h3>Proximité</h3>
                         <p class="mb-0">Une agence à moins de trente minutes de chez vous, et une équipe qui connaît les routes de la région.</p>
                     </article>
                 </div>
-                <div class="col">
-                    <article class="card h-100 p-4">
+                <div class="col-md-4 mb-4">
+                    <article class="card p-4">
                         <h3>Fiabilité</h3>
                         <p class="mb-0">Des voitures récentes, contrôlées avant chaque départ, et une assistance joignable jour et nuit.</p>
                     </article>
@@ -98,36 +93,80 @@
 
             <!-- Chiffres clés -->
             <h2 class="visually-hidden">Find'Car en chiffres</h2>
-            <div class="fond-bleu-fonce text-white rounded mt-5 p-4">
-                <div class="row text-center g-4">
+            <div class="fond-bleu-fonce text-white rounded py-4 mt-4">
+                <div class="row text-center">
                     <div class="col-6 col-md-3">
                         <p class="stat text-white mb-0">312</p>
-                        <p class="small mb-0">voitures</p>
+                        <p class="small">voitures</p>
                     </div>
                     <div class="col-6 col-md-3">
                         <p class="stat text-white mb-0">9 000+</p>
-                        <p class="small mb-0">clients satisfaits</p>
+                        <p class="small">clients satisfaits</p>
                     </div>
                     <div class="col-6 col-md-3">
                         <p class="stat text-white mb-0">45</p>
-                        <p class="small mb-0">membres de l'équipe</p>
+                        <p class="small">membres de l'équipe</p>
                     </div>
                     <div class="col-6 col-md-3">
                         <p class="stat text-white mb-0">18</p>
-                        <p class="small mb-0">agences</p>
+                        <p class="small">agences</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Appel à l'action -->
+    <!-- Notre équipe -->
     <section class="container py-5">
-        <div class="fond-bleu-fonce text-white rounded p-4 p-lg-5 d-lg-flex justify-content-between align-items-center">
-            <div>
-                <h2 class="text-white">Vous êtes propriétaire d'une voiture ?</h2>
-                <p class="mb-lg-0">Plus de 2 000 propriétaires louent déjà la leur avec nous. Pourquoi pas vous ?</p>
+        <div class="text-center mb-4">
+            <p class="accent">Find'Car Team</p>
+            <h2>Notre équipe</h2>
+        </div>
+        <div class="row">
+            <div class="col-sm-6 col-lg-3 mb-4">
+                <article class="card">
+                    <img class="card-img-top photo-equipe" th:src="@{/assets/images/portraitleamorvan.png}" src="" alt="Portrait de Léa Morvan">
+                    <div class="card-body">
+                        <h3 class="mb-0">Léa Morvan</h3>
+                        <p class="small">Directrice d'agence</p>
+                    </div>
+                </article>
             </div>
+            <div class="col-sm-6 col-lg-3 mb-4">
+                <article class="card">
+                    <img class="card-img-top photo-equipe" th:src="@{/assets/images/thomas.webp}" src="" alt="Portrait de Thomas Nguyen">
+                    <div class="card-body">
+                        <h3 class="mb-0">Thomas Nguyen</h3>
+                        <p class="small">Responsable de la flotte</p>
+                    </div>
+                </article>
+            </div>
+            <div class="col-sm-6 col-lg-3 mb-4">
+                <article class="card">
+                    <img class="card-img-top photo-equipe" th:src="@{/assets/images/awa.webp}" src="" alt="Portrait de Awa Diallo">
+                    <div class="card-body">
+                        <h3 class="mb-0">Awa Diallo</h3>
+                        <p class="small">Conseillère clientèle</p>
+                    </div>
+                </article>
+            </div>
+            <div class="col-sm-6 col-lg-3 mb-4">
+                <article class="card">
+                    <img class="card-img-top photo-equipe" th:src="@{/assets/images/kevin.webp}" src="" alt="Portrait de Kevin Mensah">
+                    <div class="card-body">
+                        <h3 class="mb-0">Kevin Mensah</h3>
+                        <p class="small">Community manager</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appel à l'action -->
+    <section class="container pb-5">
+        <div class="fond-bleu-fonce text-white rounded p-4">
+            <h2 class="text-white">Vous êtes propriétaire d'une voiture ?</h2>
+            <p>Plus de 2 000 propriétaires louent déjà la leur avec nous. Pourquoi pas vous ?</p>
             <a class="btn btn-orange" th:href="@{/contact}">Nous contacter</a>
         </div>
     </section>

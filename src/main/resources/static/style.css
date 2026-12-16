@@ -237,3 +237,91 @@ select:focus-visible {
     h2 { font-size: 32px; }
     .section { padding: 60px 0; }
 }
+
+/* ===== Page d'accueil : à ajouter à la fin de static/style.css ===== */
+
+/* Bouton avec contour (« Nos agences ») */
+.btn-contour {
+    border: 2px solid var(--primary);
+    color: var(--primary);
+}
+.btn-contour:hover {
+    background-color: var(--primary);
+    color: #FFFFFF;
+}
+
+/* Surtitre orange sur fond bleu foncé */
+.accent-orange {
+    color: var(--accent);
+}
+
+/* Numéros des étapes « Comment ça marche ? » */
+.etape-num {
+    display: inline-block;
+    width: 36px;
+    height: 36px;
+    line-height: 36px;
+    text-align: center;
+    border-radius: 50%;
+    background-color: var(--accent);
+    color: var(--primary-dark);
+    font-family: 'Oswald', sans-serif;
+}
+
+/* Liste « Louer simplement » avec une coche orange */
+.liste-avantages {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 24px;
+}
+.liste-avantages li {
+    margin-bottom: 8px;
+}
+.liste-avantages li::before {
+    content: "✓";
+    color: var(--accent);
+    font-weight: bold;
+    margin-right: 8px;
+}
+
+/* Chiffres (312, 18, 9 000+) */
+.stat {
+    font-family: 'Oswald', sans-serif;
+    font-size: 32px;
+    color: var(--primary-dark);
+}
+
+/* Étoiles des avis */
+.etoiles {
+    color: var(--accent);
+    letter-spacing: 2px;
+}
+
+/* ===== Page À propos : à ajouter à la fin de static/style.css ===== */
+
+/* Photos de l'équipe : même hauteur pour les 4 portraits */
+.photo-equipe {
+    height: 240px;
+    object-fit: cover;
+}
+
+/* Petits ronds des réseaux sociaux (f, ig, in) */
+.reseau {
+    display: inline-block;
+    width: 32px;
+    height: 32px;
+    line-height: 32px;
+    text-align: center;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    color: var(--primary-dark);
+    font-size: 13px;
+    text-decoration: none;
+    margin-right: 4px;
+}
+
+.reseau:hover {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+}

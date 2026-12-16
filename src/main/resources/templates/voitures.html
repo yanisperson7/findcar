@@ -20,19 +20,19 @@
                 </ol>
             </nav>
             <h1>Nos voitures</h1>
-            <p class="lead mb-0" th:text="${annonces.size()} + ' voiture(s) d\'occasion trouvée(s) sur les sites de vente.'">
+            <p class="lead" th:text="${annonces.size()} + ' voiture(s) d\'occasion trouvée(s) sur les sites de vente.'">
                 12 voiture(s) d'occasion trouvée(s) sur les sites de vente.
             </p>
         </div>
     </section>
 
     <section class="container py-5">
-        <div class="row g-4">
+        <div class="row">
 
             <!-- Filtres (à gauche sur ordinateur, au-dessus sur mobile) -->
-            <aside class="col-lg-3">
+            <aside class="col-lg-3 mb-4">
                 <form class="carte-filtres p-4" th:action="@{/voitures}" method="get">
-                    <h2 class="h3 mb-3">Filtres</h2>
+                    <h2 class="h3">Filtres</h2>
 
                     <div class="mb-3">
                         <label for="marque" class="form-label">Marque</label>
@@ -47,23 +47,27 @@
 
                     <div class="mb-3">
                         <label for="modele" class="form-label">Modèle</label>
-                        <input type="text" id="modele" name="modele" class="form-control"
-                               th:value="${modele}" placeholder="ex : Serie 1">
+                        <input type="text" id="modele" name="modele" class="form-control" th:value="${modele}">
                     </div>
 
                     <div class="mb-4">
                         <label for="ville" class="form-label">Ville</label>
-                        <input type="text" id="ville" name="ville" class="form-control"
-                               th:value="${ville}" placeholder="ex : Vannes">
+                        <input type="text" id="ville" name="ville" class="form-control" th:value="${ville}">
                     </div>
 
                     <button type="submit" class="btn btn-bleu w-100">Rechercher</button>
-                    <a th:href="@{/voitures}" class="d-block text-center small mt-3">Effacer les filtres</a>
+                    <p class="text-center small mt-3 mb-0"><a th:href="@{/voitures}">Effacer les filtres</a></p>
                 </form>
             </aside>
 
-            <!-- ===== Résultats ===== -->
-            <div class="col-lg-9">
+            <!-- Résultats
+                 parPage : 9 voitures par page
+                 pageActuelle : le numéro dans l'adresse (?page=2), ou 1 s'il n'y en a pas
+                 nbPages : nombre de pages, arrondi au-dessus (20 voitures -> 3 pages) -->
+            <div class="col-lg-9"
+                 th:with="parPage=9,
+                          pageActuelle=${param.page != null ? param.page[0] : '1'},
+                          nbPages=${(annonces.size() + 8) / 9}">
                 <h2 class="visually-hidden">Résultats de la recherche</h2>
 
                 <div th:replace="~{fragments :: messages}"></div>
@@ -73,33 +77,33 @@
                     Aucune voiture ne correspond à votre recherche.
                 </p>
 
-                <!-- Grille de cartes : 1 par ligne sur mobile, 2 sur tablette, 3 sur grand écran -->
-                <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
-                    <div class="col" th:each="annonce : ${annonces}">
-                        <article class="card h-100">
+                <!-- Cartes : 1 par ligne sur mobile, 2 sur tablette, 3 sur grand écran -->
+                <div class="row">
+                    <!-- iterStat.index : position de l'annonce (0, 1, 2...).
+                         index / 9 + 1 donne sa page : 0 à 8 -> page 1, 9 à 17 -> page 2...
+                         On n'affiche l'annonce que si c'est la page demandée. -->
+                    <div class="col-md-6 col-xl-4 mb-4"
+                         th:each="annonce, iterStat : ${annonces}"
+                         th:if="${('' + (iterStat.index / parPage + 1)) == pageActuelle}">
+                        <article class="card">
                             <img class="card-img-top photo-voiture"
                                  th:src="${annonce.urlPhoto}"
                                  th:alt="${annonce.description ?: 'Photo de la voiture'}"
                                  src="" alt="Photo de la voiture">
 
                             <div class="card-body">
-                                <p class="small texte-bleu fw-bold mb-1" th:text="${annonce.modele.marque.nom}">BMW</p>
-                                <h3 class="card-title" th:text="${annonce.modele.nom}">SERIE 1</h3>
-
-                                <!-- Caractéristiques -->
-                                <ul class="list-unstyled small d-flex flex-wrap gap-3 mb-0">
-                                    <li th:text="${annonce.annee}">2025</li>
-                                    <li th:text="${#numbers.formatInteger(annonce.kms, 0, 'WHITESPACE')} + ' km'">19 564 km</li>
-                                    <li th:text="${annonce.energie.libelle}">Diesel</li>
-                                    <li th:text="${annonce.transmission.libelle}">Boîte auto</li>
-                                </ul>
-                            </div>
-
-                            <div class="card-footer bg-white border-0 d-flex justify-content-between align-items-center pb-3">
-                                <p class="prix mb-0" th:text="${#numbers.formatInteger(annonce.prix, 0, 'WHITESPACE')} + ' €'">31 480 €</p>
+                                <p class="texte-bleu fw-bold mb-1" th:text="${annonce.modele.marque.nom}">BMW</p>
+                                <h3 th:text="${annonce.modele.nom}">SERIE 1</h3>
+                                <p class="small">
+                                    <span th:text="${annonce.annee}">2025</span> ·
+                                    <span th:text="${#numbers.formatInteger(annonce.kms, 0, 'WHITESPACE')} + ' km'">19 564 km</span> ·
+                                    <span th:text="${annonce.energie.libelle}">Diesel</span> ·
+                                    <span th:text="${annonce.transmission.libelle}">Boîte auto</span>
+                                </p>
+                                <p class="prix" th:text="${#numbers.formatInteger(annonce.prix, 0, 'WHITESPACE')} + ' €'">31 480 €</p>
                                 <a class="btn btn-bleu btn-sm" th:href="@{/voitures/{id}(id=${annonce.id})}">
                                     Voir
-                                    <!-- Texte lu seulement par les lecteurs d'écran, pour savoir de quelle voiture il s'agit -->
+                                    <!-- Texte lu seulement par les lecteurs d'écran -->
                                     <span class="visually-hidden"
                                           th:text="'le détail de la ' + ${annonce.modele.marque.nom} + ' ' + ${annonce.modele.nom}">le détail</span>
                                 </a>
@@ -107,6 +111,19 @@
                         </article>
                     </div>
                 </div>
+
+                <!-- Pagination (affichée seulement s'il y a plus d'une page) -->
+                <nav th:if="${nbPages > 1}" aria-label="Pagination">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item" th:each="i : ${#numbers.sequence(1, nbPages)}"
+                            th:classappend="${('' + i) == pageActuelle} ? 'active'">
+                            <a class="page-link"
+                               th:href="@{/voitures(marque=${marque}, modele=${modele}, ville=${ville}, page=${i})}"
+                               th:text="${i}"
+                               th:aria-current="${('' + i) == pageActuelle} ? 'page'">1</a>
+                        </li>
+                    </ul>
+                </nav>
             </div>
 
         </div>

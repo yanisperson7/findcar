@@ -31,41 +31,41 @@
 
 <!-- Messages envoyés par le controller -->
 <div th:fragment="messages">
-    <div th:if="${message}" class="alert alert-success" role="alert" th:text="${message}">Message</div>
-    <div th:if="${erreur}" class="alert alert-danger" role="alert" th:text="${erreur}">Erreur</div>
+    <p th:if="${message}" class="alert alert-success" role="alert" th:text="${message}">Message</p>
+    <p th:if="${erreur}" class="alert alert-danger" role="alert" th:text="${erreur}">Erreur</p>
 </div>
 
 <!-- Pied de page -->
-<footer th:fragment="footer" class="fond-bleu-fonce text-white pt-5 pb-3 mt-5">
+<footer th:fragment="footer" class="fond-bleu-fonce text-white py-5 mt-5">
     <div class="container">
-        <div class="row g-4">
-            <div class="col-md-4">
-                <p class="fw-bold fs-5">Find'Car</p>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <p class="fw-bold">Find'Car</p>
                 <p class="small">Les meilleures voitures d'occasion, trouvées pour vous sur les sites de vente.</p>
             </div>
-            <div class="col-6 col-md-2">
+            <div class="col-6 col-md-2 mb-4">
                 <p class="fw-bold small">FIND'CAR</p>
                 <ul class="list-unstyled small">
                     <li><a th:href="@{/a-propos}">À propos</a></li>
                     <li><a th:href="@{/voitures}">Nos voitures</a></li>
                 </ul>
             </div>
-            <div class="col-6 col-md-2">
+            <div class="col-6 col-md-2 mb-4">
                 <p class="fw-bold small">AIDE</p>
                 <ul class="list-unstyled small">
                     <li><a th:href="@{/contact}">Contact</a></li>
                 </ul>
             </div>
-            <div class="col-md-4">
+            <div class="col-md-4 mb-4">
                 <p class="fw-bold small">NEWSLETTER</p>
-                <form class="d-flex">
+                <form>
                     <label for="newsletter" class="visually-hidden">Votre adresse email</label>
-                    <input type="email" id="newsletter" class="form-control" placeholder="Votre email">
-                    <button type="submit" class="btn btn-orange ms-2">OK</button>
+                    <input type="email" id="newsletter" class="form-control mb-2" placeholder="Votre email">
+                    <button type="submit" class="btn btn-orange">OK</button>
                 </form>
             </div>
         </div>
-        <p class="text-center small mt-4 mb-0">Copyright © 2026 - Tous droits réservés - Find'Car</p>
+        <p class="text-center small mb-0">Copyright © 2026 - Tous droits réservés - Find'Car</p>
     </div>
 </footer>
 
