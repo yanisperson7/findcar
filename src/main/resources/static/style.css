@@ -1,53 +1,48 @@
-/* ----- Polices Google : Oswald (titres), Outfit (texte), Dancing Script (accroches) ----- */
+/* Polices Google : Oswald (titres), Outfit (texte), Dancing Script (accroches) */
 @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Oswald:wght@500&family=Outfit:wght@400;700&display=swap');
 
 :root {
-    --primary: #1F6FE5;        /* boutons, liens, bandeaux */
+    --primary: #1F6FE5;        /* boutons, liens */
     --primary-hover: #1858BA;  /* boutons au survol */
-    --primary-dark: #142848;   /* navigation, icônes, pied de page */
-    --accent: #FF9F2E;         /* appel à l'action, page en cours */
-    --accent-hover: #E8851A;   /* appel à l'action au survol */
-    --text: #142848;           /* titres, textes importants */
+    --primary-dark: #142848;   /* titres, pied de page */
+    --accent: #FF9F2E;         /* orange */
+    --accent-hover: #E8851A;   /* orange au survol */
     --text-muted: #6B7280;     /* texte courant */
-    --surface: #FFFFFF;        /* fond de page, cartes */
-    --surface-alt: #F5F7FA;    /* fond des sections alternées */
-    --border: #D9DEE7;         /* champs, séparateurs */
+    --surface-alt: #F5F7FA;    /* fond des sections grises */
+    --border: #D9DEE7;         /* bordures */
 }
 
-/* ----- Texte courant : Outfit 16 px ----- */
+/* ===== Texte ===== */
 body {
     font-family: 'Outfit', sans-serif;
     font-size: 16px;
     line-height: 1.6;
     color: var(--text-muted);
-    background-color: var(--surface);
 }
 
-/* ----- Titres : Oswald Medium ----- */
-h1, h2, h3, .h3, .stat {
+/* Tout ce qui est en Oswald */
+h1, h2, h3, .h3, .stat, .prix, .annee, .navbar-brand, .nav-link, .btn, .etape-num {
     font-family: 'Oswald', sans-serif;
     font-weight: 500;
+}
+
+h1, h2, h3, .h3, .stat {
     line-height: 1.2;
-    color: var(--text);
 }
 
-h1 {
-    font-size: 56px;
+h1, h2, h3, .h3, .stat, .prix, .nav-link, .form-label {
+    color: var(--primary-dark);
 }
 
-h2 {
-    font-size: 40px;
-}
+h1 { font-size: 56px; }
+h2 { font-size: 40px; }
+h3, .h3, .annee { font-size: 20px; }
+.prix { font-size: 22px; }
+.stat { font-size: 32px; }
+.lead { font-size: 20px; }
+small, .small, .form-label { font-size: 14px; }
 
-h3, .h3 {
-    font-size: 20px;
-}
-
-.stat {
-    font-size: 48px;
-}
-
-/* Petite accroche manuscrite au-dessus d'un titre */
+/* Accroche manuscrite au-dessus d'un titre */
 .accent {
     font-family: 'Dancing Script', cursive;
     font-weight: 600;
@@ -55,153 +50,105 @@ h3, .h3 {
     color: var(--primary);
 }
 
-.lead {
-    font-size: 20px; line-height: 1.6;
-}
+/* ===== Couleurs ===== */
+a, .texte-bleu, .annee, .navbar-brand, .nav-link:hover { color: var(--primary); }
+a:hover { color: var(--primary-hover); }
+.accent-orange, .etoiles { color: var(--accent); }
+.fond-alt { background-color: var(--surface-alt); }
+.fond-bleu-fonce { background-color: var(--primary-dark); }
 
-small, .small {
-    font-size: 14px;
-}
+footer a { color: #FFFFFF; }
+footer a:hover { color: var(--accent); }
 
-/* Prix des voitures */
-.prix {
-    font-family: 'Oswald', sans-serif;
-    font-weight: 500;
-    font-size: 22px;
-    color: var(--text);
-}
-
-a {
-    color: var(--primary);
-}
-
-a:hover {
-    color: var(--primary-hover);
-}
-
-.navbar-brand {
-    font-family: 'Oswald', sans-serif;
-    font-size: 24px;
-    color: var(--primary);
-}
+/* ===== Menu ===== */
+.navbar-brand { font-size: 24px; }
 
 .nav-link {
-    font-family: 'Oswald', sans-serif;
-    font-weight: 500;
     font-size: 15px;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: var(--text);
-}
-.nav-link:hover {
-    color: var(--primary);
 }
 
-.nav-link[aria-current="page"] {
-    color: var(--primary);
-    border-bottom: 3px solid var(--accent);
-}
-
+/* ===== Boutons ===== */
 .btn {
-    font-family: 'Oswald', sans-serif;
-    font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.04em;
     border-radius: 4px;
 }
 
-.btn-bleu {
-    background-color: var(--primary);
-    color: #FFFFFF;                 /* contraste blanc sur bleu : 4,7 pour 1 (conforme) */
-}
+.btn-bleu, .btn-bleu:hover, .btn-bleu:focus { color: #FFFFFF; }
+.btn-bleu { background-color: var(--primary); }
+.btn-bleu:hover, .btn-bleu:focus { background-color: var(--primary-hover); }
 
-.btn-bleu:hover, .btn-bleu:focus {
-    background-color: var(--primary-hover);
+.btn-orange, .btn-orange:hover, .btn-orange:focus { color: var(--primary-dark); }
+.btn-orange { background-color: var(--accent); }
+.btn-orange:hover, .btn-orange:focus { background-color: var(--accent-hover); }
+
+.btn-contour {
+    border: 2px solid var(--primary);
+    color: var(--primary);
+}
+.btn-contour:hover {
+    background-color: var(--primary);
     color: #FFFFFF;
 }
 
-.btn-orange {
-    background-color: var(--accent);
-    color: var(--primary-dark);
-}
-
-.btn-orange:hover, .btn-orange:focus {
-    background-color: var(--accent-hover);
-    color: var(--primary-dark);
-}
-
-
+/* ===== Formulaires, cartes, photos ===== */
 .form-control, .form-select {
     border-radius: 4px;
     border-color: var(--border);
 }
 
-.form-label {
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--text);
-}
+.form-label { font-weight: 700; }
 
-.card {
-    border-radius: 6px;
-    border-color: var(--border);
-}
-
-.photo {
-    border-radius: 6px;
-}
-
-.photo-voiture {
-    height: 200px;
-    object-fit: cover;
-}
-
-.carte-filtres {
-    background-color: var(--surface);
+.card, .carte-filtres {
     border: 1px solid var(--border);
     border-radius: 6px;
 }
 
-.container {
-    max-width: 1200px;
-}
-.section {
-    padding: 100px 0;
-}
+.photo-voiture, .photo-equipe { object-fit: cover; }
+.photo-voiture { height: 200px; }
+.photo-equipe { height: 240px; }
 
-/* ----- Couleurs de fond ----- */
-.texte-bleu {
-    color: var(--primary);
-}
+.container { max-width: 1200px; }
 
-.fond-bleu-fonce {
-    background-color: var(--primary-dark);
-}
-
-.fond-alt {
-    background-color: var(--surface-alt);
-}
-
-/* Liens du pied de page */
-footer a { color: #FFFFFF; }
-footer a:hover { color: var(--accent); }
-
-/* Contour bien visible autour de l'élément sélectionné au clavier (touche Tab) */
-a:focus-visible,
-button:focus-visible,
-.btn:focus-visible,
-input:focus-visible,
-select:focus-visible {
+/* Contour visible autour de l'élément sélectionné au clavier (touche Tab) */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
     outline: 3px solid var(--accent);
     outline-offset: 2px;
 }
 
-.fond-bleu {
-    background-color: var(--primary);
-    color: #FFFFFF;
+/* ===== Accueil ===== */
+
+/* Numéros des étapes « Comment ça marche ? » */
+.etape-num {
+    display: inline-block;
+    width: 36px;
+    height: 36px;
+    line-height: 36px;
+    text-align: center;
+    border-radius: 50%;
+    background-color: var(--accent);
+    color: var(--primary-dark);
 }
 
-/* ----- Frise chronologique (page À propos) ----- */
+/* Liste « Louer simplement » avec une coche orange */
+.liste-avantages {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 24px;
+}
+.liste-avantages li { margin-bottom: 8px; }
+.liste-avantages li::before {
+    content: "✓";
+    color: var(--accent);
+    font-weight: bold;
+    margin-right: 8px;
+}
+
+.etoiles { letter-spacing: 2px; }
+
+/* ===== À propos : frise chronologique ===== */
 .frise {
     list-style: none;
     padding-left: 24px;
@@ -221,107 +168,11 @@ select:focus-visible {
     height: 14px;
     border: 3px solid var(--primary);
     border-radius: 50%;
-    background-color: var(--surface);
-}
-.annee {
-    font-family: 'Oswald', sans-serif;
-    font-size: 20px;
-    color: var(--primary);
+    background-color: #FFFFFF;
 }
 
-/* =========================================================
-   Mobile : titres plus petits pour tenir à l'écran
-   ========================================================= */
+/* ===== Mobile : titres plus petits ===== */
 @media (max-width: 768px) {
     h1 { font-size: 40px; }
     h2 { font-size: 32px; }
-    .section { padding: 60px 0; }
-}
-
-/* ===== Page d'accueil : à ajouter à la fin de static/style.css ===== */
-
-/* Bouton avec contour (« Nos agences ») */
-.btn-contour {
-    border: 2px solid var(--primary);
-    color: var(--primary);
-}
-.btn-contour:hover {
-    background-color: var(--primary);
-    color: #FFFFFF;
-}
-
-/* Surtitre orange sur fond bleu foncé */
-.accent-orange {
-    color: var(--accent);
-}
-
-/* Numéros des étapes « Comment ça marche ? » */
-.etape-num {
-    display: inline-block;
-    width: 36px;
-    height: 36px;
-    line-height: 36px;
-    text-align: center;
-    border-radius: 50%;
-    background-color: var(--accent);
-    color: var(--primary-dark);
-    font-family: 'Oswald', sans-serif;
-}
-
-/* Liste « Louer simplement » avec une coche orange */
-.liste-avantages {
-    list-style: none;
-    padding-left: 0;
-    margin-bottom: 24px;
-}
-.liste-avantages li {
-    margin-bottom: 8px;
-}
-.liste-avantages li::before {
-    content: "✓";
-    color: var(--accent);
-    font-weight: bold;
-    margin-right: 8px;
-}
-
-/* Chiffres (312, 18, 9 000+) */
-.stat {
-    font-family: 'Oswald', sans-serif;
-    font-size: 32px;
-    color: var(--primary-dark);
-}
-
-/* Étoiles des avis */
-.etoiles {
-    color: var(--accent);
-    letter-spacing: 2px;
-}
-
-/* ===== Page À propos : à ajouter à la fin de static/style.css ===== */
-
-/* Photos de l'équipe : même hauteur pour les 4 portraits */
-.photo-equipe {
-    height: 240px;
-    object-fit: cover;
-}
-
-/* Petits ronds des réseaux sociaux (f, ig, in) */
-.reseau {
-    display: inline-block;
-    width: 32px;
-    height: 32px;
-    line-height: 32px;
-    text-align: center;
-    border-radius: 50%;
-    border: 1px solid var(--border);
-    color: var(--primary-dark);
-    font-size: 13px;
-    text-decoration: none;
-    margin-right: 4px;
-}
-
-.reseau:hover {
-    background-color: var(--primary);
-    border-color: var(--primary);
-    color: #FFFFFF;
 }
